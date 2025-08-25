@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: #fff;
+            font-family: Arial, Helvetica, sans-serif;     
+        }
+        * {
+            box-sizing: border-box;
+        }
+        .top-wrapper1 {
+            position: sticky;
+            top: 0px;
+            z-index: 900;
+            background-color: #f8f8f8;
+            height: 200px;
+
+        }
+        .search-bar {
+            position: absolute;
+            width: 500px;
+            height: 50px;
+            border-radius: 10px;
+            left: 12%;
+            padding: 20px;
+            margin: 30px;
+            font-size: 18px;
+        }
+        .cart-login-loc  {
+            position: absolute;
+            right: 8%;
+            top: 35px;   
+        }
+        .logo-img {
+            height: 130px;
+            width: 130px;
+            mix-blend-mode: multiply;
+        }
+        .birthday {
+            background-color: #eb2929;
+            color: #f9f9f9;
+            padding: 10px 8px;
+            border-radius: 10px;
+            width: 100px;
+            border: none;
+        }
+        .nav-wrapper-cont {
+            position: absolute;
+            left: 5%;
+            font-size: 18px;
+            justify-content: space-between;
+        }
+        /* Slideshow container */
+        .slideshow-container {
+        max-width: 1300px;
+        position: relative;
+        margin: auto;
+        }
+
+        /* Next & previous buttons */
+        .prev, .next {
+        cursor: pointer;
+        position: absolute;
+        top: 50%;
+        width: auto;
+        padding: 16px;
+        margin-top: -22px;
+        color: white;
+        font-weight: bold;
+        font-size: 18px;
+        transition: 0.6s ease;
+        border-radius: 0 3px 3px 0;
+        user-select: none;
+        }
+
+        /* Position the "next button" to the right */
+        .next {
+        right: 0;
+        border-radius: 3px 0 0 3px;
+        }
+
+        /* On hover, add a black background color with a little bit see-through */
+        .prev:hover, .next:hover {
+        background-color: rgba(0,0,0,0.8);
+        }
+
+        /* Caption text */
+        .text {
+        color: #f2f2f2;
+        font-size: 15px;
+        padding: 8px 12px;
+        position: absolute;
+        bottom: 8px;
+        width: 100%;
+        text-align: center;
+        }
+
+        /* Number text (1/3 etc) */
+        .numbertext {
+        color: #f2f2f2;
+        font-size: 12px;
+        padding: 8px 12px;
+        position: absolute;
+        top: 0;
+        }
+
+        /* The dots/bullets/indicators */
+        .dot {
+        cursor: pointer;
+        height: 15px;
+        width: 15px;
+        margin: 0 2px;
+        background-color: #bbb;
+        border-radius: 50%;
+        display: inline-block;
+        transition: background-color 0.6s ease;
+        }
+
+        .active, .dot:hover {
+        background-color: #717171;
+        }
+
+        /* Fading animation */
+        .fade {
+        animation-name: fade;
+        animation-duration: 1.5s;
+        }
+
+        @keyframes fade {
+        from {opacity: .4} 
+        to {opacity: 1}
+        }
+
+        /* On smaller screens, decrease text size */
+        @media only screen and (max-width: 300px) {
+        .prev, .next,.text {font-size: 11px}
+        }
+
+        .best-org {
+            position: absolute;
+            left: 5%;
+            background-color: rgba(31, 125, 211, .231372549);
+            color: black;
+            height: 50px;
+            text-align: center;
+            font-size: 25px;
+            font-weight: bold;
+            width: 1200px;
+            border-radius: 20px;
+            bottom: -65px;
+            
+        }
+        .best-org-ban {
+            justify-content: center;
+            position: relative;
+            top: 10px;  
+        }
+        .explore {
+            margin-top: 100px;
+            padding-left: 20px;
+        }
+        .explore-photos {
+            position: relative;
+            display: flex;
+            text-align: center;
+            overflow: auto !important;
+            scrollbar-width: none;
+            flex-direction: row;
+            margin: 5px 5px 5px 5px;
+            padding: 10px;
+            border-radius: 15px;
+        }
+        .birth-deco {
+            position: relative;
+            display: flex;
+            text-align: center;
+            overflow: auto !important;
+            scrollbar-width: none;
+            flex-direction: row;
+            padding: 20px;
+            margin: 5px 45px 5px 25px;
+            border-radius: 10px;
+        }
+        .div-ede:hover {
+            cursor: pointer;
+            transform: scale(1.1);
+        }           
+    </style>
+</head>
+<body>
+<div class="top-wrapper1">
+    <div class="top-wrapper2">
+        <img src="/images/partyone.png" class="logo-img">
+        <input type="text" placeholder="search by event, birthday, party..." name="search" class="search-bar" >
+            <div class="cart-log-locat">
+                <div class="cart-login-loc">
+                    <button style="padding: 5px 14px; font-size: 17px; border-radius: 10px; color: blue; border-color: blue;">Cart</button>
+                    <button style="padding: 5px 14px; font-size: 17px; border-radius: 10px;">Login</button>
+                    <button style="padding: 5px 14px; font-size: 17px; border-radius: 10px; color: #eb2929; border-color: #eb2929;">Location</button>
+                </div>
+            </div>
+        <div class="nav-wrapper">
+            <div class="nav-wrapper-cont">
+                <select name="birthday" id="birthday"  class="birthday">
+                    <option value="birthday decoration">Birthday</option>
+                    <option value="birthday decoration">Birthday Decoration</option>
+                    <option value="kids theme decoration">Kids Theme Decoration</option>
+                </select>
+                <button style="background-color: #eb2929; color: #f9f9f9; padding: 10px 18px; border-radius: 10px; width: auto; border: none;">Decorations</button>
+                <button style="background-color: #eb2929; color: #f9f9f9; padding: 10px 18px; border-radius: 10px; width: auto; border: none;">Candlelight Dinner</button>
+                <button style="background-color: #eb2929; color: #f9f9f9; padding: 10px 18px; border-radius: 10px; width: auto; border: none;">Private Theater Celebration </button>
+                <button style="background-color: #eb2929; color: #f9f9f9; padding: 10px 18px; border-radius: 10px; width: auto; border: none;">Festival Decoration</button>
+                <button style="background-color: #eb2929; color: #f9f9f9; padding: 10px 18px; border-radius: 10px; width: auto; border: none;">Corporate Planner</button>
+                <select name="birthday" id="birthday"  class="birthday">
+                    <option value="birthday decoration">Occasions</option>
+                    <option value="birthday decoration">House Warming</option>
+                    <option value="kids theme decoration">Naming Ceremony</option>
+                    <option value="birthday decoration">BabyShower</option>
+                    <option value="kids theme decoration">Surprises</option>
+                </select>   
+            </div> 
+        </div>
+    </div>
+</div>
+    <br><br>
+    <div class="slideshow-container">
+    <div class="mySlides fade">
+    <img src="/images/n1.webp" style="width:100%">
+    </div>
+
+    <div class="mySlides fade">
+    <img src="/images/n2.webp" style="width:100%">
+    </div>
+
+    <div class="mySlides fade">
+    <img src="/images/n3.webp" style="width:100%">
+    </div>
+    <div class="mySlides fade">
+    <img src="/images/n4.webp" style="width:100%">
+    </div>
+    <div class="mySlides fade">
+    <img src="/images/n5.webp" style="width:100%">
+    </div>
+    <div class="mySlides fade">
+    <img src="/images/n6.webp" style="width:100%">
+    </div>
+    <div class="mySlides fade">
+    <img src="/images/n7.webp" style="width:100%">
+    </div>
+    <div class="mySlides fade">
+    <img src="/images/n8.webp" style="width:100%">
+    </div>
+
+    <a class="prev" onclick="plusSlides(-1)">❮</a>
+    <a class="next" onclick="plusSlides(1)">❯</a>
+
+    </div>
+    <br>
+
+    <div style="text-align:center">
+    <span class="dot" onclick="currentSlide(1)"></span> 
+    <span class="dot" onclick="currentSlide(2)"></span> 
+    <span class="dot" onclick="currentSlide(3)"></span> 
+    </div>
+
+
+    <div class="best-org">
+        <div class="best-org-ban">Best Party Organizers In Banglore</div>
+    </div>
+
+    <div class="explore">
+        <div class="explore-our-categories">
+            <h2 style="margin-top: 20px;">Explore our categories</h2>
+            <div class="explore-photos">
+                <div class="p1">
+                    <a href="/banglore/birtday" style="outline: none;" class="ban-birt"></a>
+                    <div class="photo-ed">
+                        <picture>
+                            <img src="/images/p1.jfif" style="width: 200px; height: 200px; border-radius: 40px; padding: 20px;">
+                        </picture>
+                    </div>
+                    <div class="title-photo">Birthday Services</div>
+                </div>
+                <div class="p1">
+                    <a href="/banglore/birtday" style="outline: none;" class="ban-birt"></a>
+                    <div class="photo-ed">
+                        <picture>
+                            <img src="/images/p2.jpg" style="width: 200px; height: 200px; border-radius: 40px; padding: 20px;">
+                        </picture>
+                    </div>
+                    <div class="title-photo">Ganesh Chaturthi</div>
+                </div>
+                <div class="p1">
+                    <a href="/banglore/birtday" style="outline: none;" class="ban-birt"></a>
+                    <div class="photo-ed">
+                        <picture>
+                            <img src="/images/p3.jfif" style="width: 200px; height: 200px; border-radius: 40px; padding: 20px;">
+                        </picture>
+                    </div>
+                    <div class="title-photo">All Kids Activities</div>
+                </div>
+                <div class="p1">
+                    <a href="/banglore/birtday" style="outline: none;" class="ban-birt"></a>
+                    <div class="photo-ed">
+                        <picture>
+                            <img src="/images/p4.webp" style="width: 200px; height: 200px; border-radius: 40px; padding: 20px;">
+                        </picture>
+                    </div>
+                    <div class="title-photo">Kids theme decorations</div>
+                </div>
+                <div class="p1">
+                    <a href="/banglore/birtday" style="outline: none;" class="ban-birt"></a>
+                    <div class="photo-ed">
+                        <picture>
+                            <img src="/images/p5.jpg" style="width: 200px; height: 200px; border-radius: 40px; padding: 20px;">
+                        </picture>
+                    </div>
+                    <div class="title-photo">Decorations</div>
+                </div>
+                <div class="p1">
+                    <a href="/banglore/birtday" style="outline: none;" class="ban-birt"></a>
+                    <div class="photo-ed">
+                        <picture>
+                            <img src="/images/p6.jpeg" style="width: 200px; height: 200px; border-radius: 40px; padding: 20px;">
+                        </picture>
+                    </div>
+                    <div class="title-photo">Candlelight Dinner</div>
+                </div>
+                <div class="p1">
+                    <a href="/banglore/birtday" style="outline: none;" class="ban-birt"></a>
+                    <div class="photo-ed">
+                        <picture>
+                            <img src="/images/p7.webp" style="width: 200px; height: 200px; border-radius: 40px; padding: 20px;">
+                        </picture>
+                    </div>
+                    <div class="title-photo">Private theater celebration</div>
+                </div>
+                <div class="p1">
+                    <a href="/banglore/birtday" style="outline: none;" class="ban-birt"></a>
+                    <div class="photo-ed">
+                        <picture>
+                            <img src="/images/p8.jpg" style="width: 200px; height: 200px; border-radius: 40px; padding: 20px;">
+                        </picture>
+                    </div>
+                    <div class="title-photo">House warming</div>
+                </div>
+                <div class="p1">
+                    <a href="/banglore/birtday" style="outline: none;" class="ban-birt"></a>
+                    <div class="photo-ed">
+                        <picture>
+                            <img src="/images/p9.png" style="width: 200px; height: 200px; border-radius: 40px; padding: 20px;">
+                        </picture>
+                    </div>
+                    <div class="title-photo">Naming ceremony</div>
+                </div>
+                <div class="p1">
+                    <a href="/banglore/birtday" style="outline: none;" class="ban-birt"></a>
+                    <div class="photo-ed">
+                        <picture>
+                            <img src="/images/p10.png" style="width: 200px; height: 200px; border-radius: 40px; padding: 20px;">
+                        </picture>
+                    </div>
+                    <div class="title-photo">Baby shower</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="color: #c02929; font-weight: bold; margin: 60px 0px 0px 20px ;"><h2>BIRTHDAY DECORATIONS</h2></div>
+    <div class="birth-deco">
+        <div class="div-ede" style="transition: width 2s, height 4s; border-color: #bbb; box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15) !important; border-radius: 20px;">
+            <img src="/images/b1.webp" style="margin: 5px 45px 5px 35px; border-radius: 20px;">
+            <p>Simple spider-man theme decoration</p>
+            <p>Rs 1699</p>
+        </div>
+         <div class="div-ede" style="transition: width 2s, height 4s; border-color: #bbb; box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15) !important; border-radius: 20px;">
+            <img src="/images/b2.webp" style="margin: 5px 45px 5px 35px; border-radius: 20px;">
+            <p>Balloon Surprise</p>
+            <p>Rs 1699</p>
+        </div>
+         <div class="div-ede" style="transition: width 2s, height 4s; border-color: #bbb; box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15) !important; border-radius: 20px;">
+            <img src="/images/b3.webp" style="margin: 5px 45px 5px 25px; border-radius: 20px;">
+            <p>Red and white love wall balloon decoration</p>
+            <p>Rs 1699</p>
+        </div>
+         <div class="div-ede" style="transition: width 2s, height 4s; border-color: #bbb; box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15) !important; border-radius: 20px;">
+            <img src="/images/b4.webp" style="margin: 5px 45px 5px 25px; border-radius: 20px;">
+            <p>Home celebration birthday wall decorator</p>
+            <p>Rs 1699</p>
+        </div>
+         <div class="div-ede" style="transition: width 2s, height 4s; border-color: #bbb; box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15) !important; border-radius: 20px;">
+            <img src="/images/b5.webp" style="margin: 5px 45px 5px 25px; border-radius: 20px;">
+            <p>Simple elegent birthday decoration</p>
+            <p>Rs 1699</p>
+        </div>
+         <div class="div-ede" style="transition: width 2s, height 4s; border-color: #bbb; box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15) !important; border-radius: 20px;">
+            <img src="/images/b6.webp" style="margin: 5px 45px 5px 25px; border-radius: 20px;">
+            <p>Surprise unicorn birthday wall decoration</p>
+            <p>Rs 1699</p>
+        </div>
+         <div class="div-ede" style="transition: width 2s, height 4s; border-color: #bbb; box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15) !important; border-radius: 20px;">
+            <img src="/images/b7.webp" style="margin: 5px 45px 5px 25px; border-radius: 20px;">
+            <p>cute baby shark birthday home decoration</p>
+            <p>Rs 1699</p>
+        </div>
+    </div>
+
+    <script>
+
+
+let slideIndex = 1;
+showSlides(slideIndex);
+
+function plusSlides(n) {
+  showSlides(slideIndex += n);
+}
+
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  let i;
+  let slides = document.getElementsByClassName("mySlides");
+  let dots = document.getElementsByClassName("dot");
+  if (n > slides.length) {slideIndex = 1}    
+  if (n < 1) {slideIndex = slides.length}
+  for (i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";  
+  }
+  for (i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+  slides[slideIndex-1].style.display = "block";  
+  dots[slideIndex-1].className += " active";
+}
+</script>
+</body>
+</html>
